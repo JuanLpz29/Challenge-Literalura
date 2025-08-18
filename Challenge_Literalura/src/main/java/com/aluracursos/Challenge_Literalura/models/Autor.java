@@ -1,21 +1,43 @@
 package com.aluracursos.Challenge_Literalura.models;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonAlias;
 
-@JsonIgnoreProperties(ignoreUnknown = true)
+
+import java.util.List;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "autores")
 public class Autor {
 
-    @JsonAlias("name")
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     private String nombre;
+    private Integer nacimiento;
+    private Integer fallecimiento;
 
-    @JsonAlias("birth_year")
-    private int nacimiento;
+    @OneToMany(mappedBy = "autor", cascade = CascadeType.ALL)
+    private List<Libro> libros;
 
-    @JsonAlias("death_year")
-    private int fallecimiento;
+    public Autor() {}
+
+    public Autor(String nombre, Integer nacimiento, Integer fallecimiento) {
+        this.nombre = nombre;
+        this.nacimiento = nacimiento;
+        this.fallecimiento = fallecimiento;
+    }
 
     // Getters y setters
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
     public String getNombre() {
         return nombre;
     }
@@ -24,28 +46,26 @@ public class Autor {
         this.nombre = nombre;
     }
 
-    public int getNacimiento() {
+    public Integer getNacimiento() {
         return nacimiento;
     }
 
-    public void setNacimiento(int nacimiento) {
+    public void setNacimiento(Integer nacimiento) {
         this.nacimiento = nacimiento;
     }
 
-    public int getFallecimiento() {
+    public Integer getFallecimiento() {
         return fallecimiento;
     }
 
-    public void setFallecimiento(int fallecimiento) {
+    public void setFallecimiento(Integer fallecimiento) {
         this.fallecimiento = fallecimiento;
     }
 
     @Override
     public String toString() {
-        return "Autor{" +
-                "nombre='" + nombre + '\'' +
-                ", nacimiento=" + nacimiento +
-                ", fallecimiento=" + fallecimiento +
-                '}';
+        return "Autor: " + nombre +
+                "\nNacimiento: " + nacimiento +
+                "\nFallecimiento: " + fallecimiento;
     }
 }

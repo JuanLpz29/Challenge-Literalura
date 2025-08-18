@@ -1,7 +1,7 @@
 package com.aluracursos.Challenge_Literalura.services;
 
 
-import com.aluracursos.Challenge_Literalura.models.Autor;
+
 import com.aluracursos.Challenge_Literalura.models.Libro;
 import com.aluracursos.Challenge_Literalura.models.ResultadoBusqueda;
 import com.aluracursos.Challenge_Literalura.tools.ApiConstants;
@@ -23,7 +23,10 @@ import java.util.List;
 
 public class GutendexClient {
 
-    private final HttpClient client = HttpClient.newHttpClient();
+    HttpClient client = HttpClient.newBuilder()
+    .followRedirects(HttpClient.Redirect.NORMAL)
+    .build();
+
     private final ObjectMapper mapper = new ObjectMapper();
 
     public List<Libro> buscarLibrosPorTitulo(String titulo) {
@@ -44,7 +47,9 @@ public class GutendexClient {
             }
 
         } catch (IOException | InterruptedException e) {
-            throw new RuntimeException("Error al conectar con Gutendex", e);
+            System.out.println("Error al conectar con Gutendex: " + e.getMessage());
+            e.printStackTrace();
+            throw new RuntimeException("Error al conectar con Gutendex: " + e.getMessage(), e);
         }
     }
 }
