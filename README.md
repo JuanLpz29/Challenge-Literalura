@@ -45,7 +45,7 @@ git clone https://github.com/tu-usuario/Literalura.git
 cd Literalura
 
 # 2. Configura tu base de datos PostgreSQL en application.properties
-# (Edita el archivo src/main/resources/application.properties con tus credenciales)
+### (Edita el archivo src/main/resources/application.properties con tus credenciales)
 echo "
 spring.datasource.url=jdbc:postgresql://localhost:5432/literalura
 spring.datasource.username=tu_usuario
@@ -59,7 +59,7 @@ mvn spring-boot:run
 
 # 📌 Notas técnicas
 
-# - Se utiliza LibroDTO y AutorDTO para evitar acoplamiento directo con entidades JPA.
-# - El LibroMapper convierte los DTO en entidades listas para persistir.
-# - Se fuerza libro.setId(null) para evitar conflictos al guardar libros nuevos.
-# - Se verifica si el autor ya existe antes de persistir, evitando duplicados.
+### - Se utiliza LibroDTO y AutorDTO para evitar acoplamiento directo con entidades JPA.
+### - El LibroMapper convierte los DTO en entidades listas para persistir.
+### - Se fuerza libro.setId(null) para evitar conflictos al guardar libros nuevos.
+### - Se verifica si el autor ya existe antes de persistir, evitando duplicados.
