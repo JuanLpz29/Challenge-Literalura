@@ -28,6 +28,7 @@ Proyecto desarrollado como parte del desafío técnico de Alura Latam, enfocado 
 
 # 🗂️ Estructura del proyecto
 
+```
 src/
 ├── dto/                  # DTOs para deserialización de la API
 ├── models/               # Entidades JPA: Libro, Autor
@@ -35,6 +36,7 @@ src/
 ├── repositories/         # Interfaces JPA para persistencia
 ├── tools/                # Constantes y utilidades
 └── LiteraluraApplication.java
+```
 
 # 🧪 Ejecución local
 
