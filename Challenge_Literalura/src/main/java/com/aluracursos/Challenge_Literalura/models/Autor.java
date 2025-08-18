@@ -4,6 +4,8 @@ package com.aluracursos.Challenge_Literalura.models;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -14,8 +16,13 @@ public class Autor {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @JsonAlias("name")
     private String nombre;
+
+    @JsonAlias("birth_year")
     private Integer nacimiento;
+
+    @JsonAlias("death_year")
     private Integer fallecimiento;
 
     @OneToMany(mappedBy = "autor", cascade = CascadeType.ALL)

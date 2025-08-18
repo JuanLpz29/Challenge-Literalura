@@ -1,12 +1,11 @@
 package com.aluracursos.Challenge_Literalura.services;
 
-
-
+import com.aluracursos.Challenge_Literalura.dto.LibroDto;
 import com.aluracursos.Challenge_Literalura.models.Libro;
 import com.aluracursos.Challenge_Literalura.models.ResultadoBusqueda;
+import com.aluracursos.Challenge_Literalura.dto.LibroMapper;
 import com.aluracursos.Challenge_Literalura.tools.ApiConstants;
 import com.fasterxml.jackson.databind.ObjectMapper;
-
 
 import org.springframework.stereotype.Service;
 
@@ -20,12 +19,12 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 @Service
-
 public class GutendexClient {
 
-    HttpClient client = HttpClient.newBuilder()
-    .followRedirects(HttpClient.Redirect.NORMAL)
-    .build();
+
+    private final HttpClient client = HttpClient.newBuilder()
+            .followRedirects(HttpClient.Redirect.NORMAL)
+            .build();
 
     private final ObjectMapper mapper = new ObjectMapper();
 
@@ -41,7 +40,8 @@ public class GutendexClient {
 
             if (response.statusCode() == 200) {
                 ResultadoBusqueda resultado = mapper.readValue(response.body(), ResultadoBusqueda.class);
-                return resultado.getResults();
+                List<Libro> libros = resultado.getResults();
+                return libros;
             } else {
                 throw new RuntimeException("Error en la solicitud: " + response.statusCode());
             }
@@ -53,3 +53,4 @@ public class GutendexClient {
         }
     }
 }
+

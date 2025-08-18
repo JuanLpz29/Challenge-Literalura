@@ -87,11 +87,14 @@ public class Libro {
     @Transient
     @JsonAlias("authors")
     private List<Autor> autoresJson;
-
     public void setAutoresJson(List<Autor> autoresJson) {
         this.autoresJson = autoresJson;
+        System.out.println("[DEBUG] setAutoresJson llamado. Lista: " + autoresJson);
         if (autoresJson != null && !autoresJson.isEmpty()) {
             this.autor = autoresJson.get(0);
+            System.out.println("[DEBUG] Primer autor asignado: " + this.autor);
+        } else {
+            System.out.println("[DEBUG] Lista de autores vacía o null, no se asigna autor.");
         }
     }
 
